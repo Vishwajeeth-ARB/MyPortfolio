@@ -1,852 +1,1225 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishwajeeth A R B — Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & TOKENS ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <title>PortFolio | Vishwa</title>
-    <!-- Bootstrap for CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
-        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-    <!-- Font Awesome CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/js/all.min.js"
-        integrity="sha512-YSdqvJoZr83hj76AIVdOcvLWYMWzy6sJyIMic2aQz5kh2bPTd9dzY3NtdeEAzPp/PhgZqr4aJObB3ym/vsItMg=="
-        crossorigin="anonymous"></script>
-    </script>
-    <!-- Light box css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-lightbox/0.7.0/bootstrap-lightbox.css"
-        integrity="sha512-yq4CJHTd7nnaksoLci/2pIhFXy7uvAcM5hSP2DWvwRuT1FFTRhmsqhgCrHB2Mc6FrmxErBkiTH2yDZmuoRXunw=="
-        crossorigin="anonymous" />
-    <!-- custom css -->
-    <link rel="stylesheet" type="text/css" href="css/style.css">
+    :root {
+      --bg:        #05080f;
+      --bg2:       #0b101a;
+      --bg3:       #111827;
+      --accent:    #4f9eff;
+      --accent2:   #00e5c3;
+      --warn:      #f59e0b;
+      --text:      #e8eaf0;
+      --muted:     #8892a4;
+      --border:    rgba(79,158,255,0.15);
+      --card-bg:   rgba(17,24,39,0.7);
+      --font-head: 'Outfit', sans-serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius:    12px;
+      --glow:      0 0 40px rgba(79,158,255,0.25);
+    }
 
-    
+    html { scroll-behavior: smooth; }
 
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ───────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ─── NOISE OVERLAY ──────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* ─── GRID LINES BACKGROUND ──────────────────────────────── */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(79,158,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,158,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      background: rgba(5,8,15,0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .nav-brand {
+      font-family: var(--font-head);
+      font-size: 1.3rem; font-weight: 800;
+      color: var(--text); text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent); color: var(--bg) !important;
+      padding: 6px 16px; border-radius: 6px;
+      font-weight: 700 !important; transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85; color: var(--bg) !important; }
+
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-toggle span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+
+    /* ─── SECTION BASE ────────────────────────────────────────── */
+    section { position: relative; z-index: 1; }
+
+    .container {
+      max-width: 1100px; margin: 0 auto; padding: 0 5%;
+    }
+
+    .section-wrap { padding: 100px 0; }
+    .section-wrap.alt { background: var(--bg2); }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem; font-weight: 500;
+      color: var(--accent); letter-spacing: 0.15em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800; line-height: 1.1;
+      margin-bottom: 48px; color: var(--text);
+    }
+
+    .section-title em {
+      font-style: normal; color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ─── HERO ────────────────────────────────────────────────── */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 64px;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-blob {
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(79,158,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-blob2 {
+      position: absolute; bottom: -150px; left: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,195,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px; align-items: center;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(79,158,255,0.1); border: 1px solid var(--border);
+      border-radius: 50px; padding: 6px 14px;
+      font-size: 0.78rem; color: var(--accent); font-family: var(--font-mono);
+      margin-bottom: 20px;
+    }
+    .hero-badge::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent2);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .hero-name {
+      font-family: var(--font-head);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800; line-height: 1;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #fff 30%, rgba(255,255,255,0.65));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .hero-role {
+      font-family: var(--font-head);
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-weight: 600; color: var(--accent);
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-role::before {
+      content: ''; display: inline-block;
+      width: 30px; height: 2px; background: var(--accent);
+    }
+
+    .hero-desc {
+      color: var(--muted); font-size: 1.05rem;
+      max-width: 560px; line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: flex; gap: 32px; margin-bottom: 40px;
+    }
+    .stat {
+      display: flex; flex-direction: column;
+    }
+    .stat-num {
+      font-family: var(--font-head); font-size: 2rem; font-weight: 800;
+      color: var(--text); line-height: 1;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 8px;
+      font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; transition: all 0.2s;
+      cursor: pointer; border: none; font-family: var(--font-body);
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--bg);
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    /* Hero Avatar Card */
+    .hero-avatar-card {
+      width: 280px; position: relative;
+    }
+    .avatar-frame {
+      width: 240px; height: 240px; margin: 0 auto;
+      border-radius: 50%; position: relative;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      padding: 3px;
+    }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--bg3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: 5rem; font-weight: 800;
+      color: var(--accent);
+      position: relative; overflow: hidden;
+    }
+    .avatar-inner img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    }
+    .avatar-ring {
+      position: absolute; inset: -15px;
+      border-radius: 50%; border: 1px dashed rgba(79,158,255,0.3);
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar-badge {
+      position: absolute; bottom: 10px; right: 0;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 0.78rem; font-family: var(--font-mono);
+    }
+    .avatar-badge strong { color: var(--accent2); display: block; }
+
+    .hero-contact-row {
+      display: flex; gap: 16px; margin-top: 36px;
+      flex-wrap: wrap;
+    }
+    .contact-chip {
+      display: flex; align-items: center; gap: 6px;
+      color: var(--muted); font-size: 0.82rem;
+      text-decoration: none; transition: color 0.2s;
+      font-family: var(--font-mono);
+    }
+    .contact-chip:hover { color: var(--accent); }
+    .contact-chip svg { opacity: 0.6; }
+
+    .social-row { display: flex; gap: 12px; margin-top: 16px; }
+    .social-link {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: var(--bg3); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); text-decoration: none;
+      transition: all 0.2s; font-size: 0.95rem;
+    }
+    .social-link:hover {
+      border-color: var(--accent); color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ─── SKILLS ─────────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .skill-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .skill-card:hover::before { opacity: 1; }
+    .skill-card:hover { border-color: rgba(79,158,255,0.4); transform: translateY(-3px); }
+
+    .skill-card-head {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .skill-icon {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(79,158,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .skill-card-title {
+      font-family: var(--font-head); font-weight: 700;
+      font-size: 0.95rem; color: var(--text);
+    }
+
+    .tag-group {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .tag {
+      background: rgba(79,158,255,0.08); border: 1px solid rgba(79,158,255,0.2);
+      border-radius: 6px; padding: 4px 12px;
+      font-size: 0.78rem; color: var(--text); font-family: var(--font-mono);
+      transition: all 0.2s;
+    }
+    .tag:hover { background: rgba(79,158,255,0.2); color: var(--accent); }
+    .tag.green { background: rgba(0,229,195,0.08); border-color: rgba(0,229,195,0.2); }
+    .tag.green:hover { background: rgba(0,229,195,0.2); color: var(--accent2); }
+    .tag.warn { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.2); }
+    .tag.warn:hover { background: rgba(245,158,11,0.2); color: var(--warn); }
+
+    /* ─── EXPERIENCE ─────────────────────────────────────────── */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 8px; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    .tl-job { margin-bottom: 52px; position: relative; }
+    .tl-dot {
+      position: absolute; left: -32px; top: 8px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(79,158,255,0.25);
+    }
+
+    .tl-header {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: flex-start; margin-bottom: 20px;
+    }
+    .tl-title-block { flex: 1; min-width: 200px; }
+    .tl-role {
+      font-family: var(--font-head); font-size: 1.3rem; font-weight: 800;
+      color: var(--text); margin-bottom: 4px;
+    }
+    .tl-company { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+    .tl-period {
+      background: rgba(79,158,255,0.08); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 14px; font-family: var(--font-mono);
+      font-size: 0.75rem; color: var(--accent); white-space: nowrap;
+      align-self: flex-start;
+    }
+    .tl-period.current {
+      background: rgba(0,229,195,0.08); border-color: rgba(0,229,195,0.3);
+      color: var(--accent2);
+    }
+
+    .project-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 16px;
+      backdrop-filter: blur(8px); transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: rgba(79,158,255,0.3); }
+
+    .proj-name {
+      font-family: var(--font-head); font-weight: 700; font-size: 1rem;
+      color: var(--text); margin-bottom: 10px;
+    }
+    .proj-stack {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+    }
+    .proj-stack span {
+      background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2);
+      border-radius: 4px; padding: 2px 9px;
+      font-size: 0.72rem; color: var(--warn); font-family: var(--font-mono);
+    }
+
+    .proj-bullets {
+      list-style: none; display: flex; flex-direction: column; gap: 8px;
+    }
+    .proj-bullets li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 0.88rem; color: var(--muted); line-height: 1.6;
+    }
+    .proj-bullets li::before {
+      content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ─── ACHIEVEMENTS ───────────────────────────────────────── */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .ach-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: all 0.3s; backdrop-filter: blur(8px);
+    }
+    .ach-card:hover {
+      border-color: rgba(79,158,255,0.4);
+      transform: translateY(-3px);
+      box-shadow: var(--glow);
+    }
+    .ach-icon {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(79,158,255,0.2), rgba(0,229,195,0.1));
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .ach-card h4 {
+      font-family: var(--font-head); font-size: 0.98rem; font-weight: 700;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .ach-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── CERTIFICATIONS ─────────────────────────────────────── */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .cert-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; text-align: center;
+      transition: all 0.3s; backdrop-filter: blur(8px); position: relative;
+      overflow: hidden;
+    }
+    .cert-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(79,158,255,0.05), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .cert-card:hover::after { opacity: 1; }
+    .cert-card:hover { border-color: rgba(79,158,255,0.4); transform: translateY(-3px); }
+    .cert-card.in-progress { border-color: rgba(245,158,11,0.3); }
+    .cert-emoji { font-size: 2rem; margin-bottom: 12px; }
+    .cert-card h4 {
+      font-family: var(--font-head); font-size: 0.95rem; font-weight: 700;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .cert-card p { font-size: 0.78rem; color: var(--muted); font-family: var(--font-mono); }
+    .cert-badge {
+      display: inline-block; margin-top: 10px;
+      font-size: 0.7rem; font-family: var(--font-mono);
+      padding: 3px 10px; border-radius: 50px;
+    }
+    .cert-badge.active { background: rgba(0,229,195,0.1); color: var(--accent2); border: 1px solid rgba(0,229,195,0.3); }
+    .cert-badge.pending { background: rgba(245,158,11,0.1); color: var(--warn); border: 1px solid rgba(245,158,11,0.3); }
+
+    /* ─── EDUCATION ──────────────────────────────────────────── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .edu-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      backdrop-filter: blur(8px); transition: border-color 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .edu-card:hover { border-color: rgba(79,158,255,0.4); }
+    .edu-year-badge {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--accent); background: rgba(79,158,255,0.08);
+      border: 1px solid var(--border); border-radius: 4px;
+      padding: 3px 10px; display: inline-block; margin-bottom: 14px;
+    }
+    .edu-degree {
+      font-family: var(--font-head); font-size: 1rem; font-weight: 700;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .edu-school { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+    .edu-score {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .score-num {
+      font-family: var(--font-head); font-size: 1.5rem; font-weight: 800;
+      color: var(--accent2);
+    }
+    .score-label { font-size: 0.78rem; color: var(--muted); }
+
+    /* ─── CONTACT ────────────────────────────────────────────── */
+    #contact { background: var(--bg2); }
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(79,158,255,0.08), rgba(0,229,195,0.04));
+      border: 1px solid var(--border); border-radius: 20px; padding: 60px;
+      text-align: center; max-width: 700px; margin: 0 auto;
+      backdrop-filter: blur(16px);
+    }
+    .contact-card h2 {
+      font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800; color: var(--text); margin-bottom: 12px;
+    }
+    .contact-card p { color: var(--muted); margin-bottom: 36px; font-size: 1rem; }
+
+    .contact-buttons {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+    }
+
+    .btn-contact {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 8px;
+      font-weight: 600; font-size: 0.88rem; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-email { background: var(--accent); color: var(--bg); }
+    .btn-email:hover { opacity: 0.85; transform: translateY(-2px); }
+    .btn-linkedin { background: rgba(79,158,255,0.1); border: 1px solid rgba(79,158,255,0.3); color: var(--accent); }
+    .btn-linkedin:hover { background: rgba(79,158,255,0.2); transform: translateY(-2px); }
+    .btn-github { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--text); }
+    .btn-github:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+    .btn-phone { background: rgba(0,229,195,0.1); border: 1px solid rgba(0,229,195,0.3); color: var(--accent2); }
+    .btn-phone:hover { background: rgba(0,229,195,0.2); transform: translateY(-2px); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 24px 5%; text-align: center;
+      font-size: 0.82rem; color: var(--muted);
+      position: relative; z-index: 1;
+    }
+    footer span { color: var(--accent); }
+
+    /* ─── REVEAL ANIMATIONS ──────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-avatar-card { display: none; }
+      .hero-stats { gap: 20px; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 20px 5%; }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+      .contact-card { padding: 36px 24px; }
+    }
+
+    /* ─── TYPING CURSOR ──────────────────────────────────────── */
+    .typing-cursor {
+      display: inline-block; width: 3px; height: 1em;
+      background: var(--accent); margin-left: 3px;
+      animation: blink 1s step-end infinite; vertical-align: text-bottom;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  </style>
 </head>
-
 <body>
-    <div class="container">
-        <!-- Header Starts -->
-        <header class="header1">
-            <div class="row no-gutters">
-                <div class="col-lg-3 col-md-5 col-sm-6">
-                    <img src="img/ToolsSoftwares/VishwaProfile.png" class="profile-img" alt="Profile img">
-                </div>
-                <div class="col-lg-9 col-md-7 col-sm-6 ">
-                    <div class="d-flex flex-column">
-                        <div class="p-4 bg-danger text-white">
-                            <div class="d-flex  flex-row align-items-center justify-content-between">
-                                <h1>Vishwajeeth<span class="text-muted"> A R B</span></h1>
-                               
-                                <div  style="margin-right: 20px;">
-                                    <a href="https://mail.google.com/mail/u/0/#inbox"><i class="fa fa-envelope-square fa-2x"
-                                            aria-hidden="true"></i></a>
-                                </div>
-                               
-                                <div  style="margin-right: 20px;">
-                                    <a href="https://github.com/Vishwajeeth-ARB "><i class="fab fa-github-square fa-2x"
-                                            aria-hidden="true"></i></a>
-                                </div>
-                                <div style="margin-right: 20px;">
-                                    <a href="https://www.linkedin.com/in/vishwajeeth-a-r-b-7a364517a"><i class="fab fa-linkedin-in fa-2x"
-                                            aria-hidden="true"></i></a>
-                                </div>
-                                <!-- <div>
-                                    <a href="https://www.facebook.com/vishwa1234/"><i class="fab fa-facebook-square fa-2x"
-                                            aria-hidden="true"></i></a>
-                                </div> -->
-                               
 
+<div class="grid-bg"></div>
 
-                            </div>
-                            <p style="margin-left: 10px;"> <i class="fa fa-mobile fa-1x"
-                                            aria-hidden="true"></i>   &nbsp; 8668137759</p>
-                        </div>
-                        <div class="p-6 black align-items-center  ">
-                            <h5>.NET Angular Full-Stack Developer</h5>
-                        </div>
-                        <div class="d-flex flex-row text-white text-center align-items-justify col-sm-0">
-                            <div class="p-5 bg-success menu-item " data-toggle="collapse" data-target="#home">
-                                <i class="fas fa-home fa-3x"></i>
-                                <span class="d-none d-lg-block">Insights</span>
-                            </div>
-                            <div class="p-5 bg-danger menu-item" data-toggle="collapse" data-target="#contact">
-                                <i class="fas fa-laptop-code fa-3x"></i>
-                                <span class="d-none d-lg-block">Tools & Software</span>
-                            </div>
-                            <div class="p-5 bg-warning menu-item " data-toggle="collapse" data-target="#resume">
-                                <i class="fas fa-graduation-cap fa-3x"></i>
-                                <span class="d-none d-lg-block">Qualifications & Experience</span>
-                            </div>
-                            <div class="p-5 bg-primary menu-item " data-toggle="collapse" data-target="#work">
-                                <i class="fas fa-folder-open fa-3x"></i>
-                                <span class="d-none d-lg-block">Works & Certifications</span>
-                            </div>
-                            
-                        </div>
+<!-- ─── NAV ────────────────────────────────────────────────── -->
+<nav>
+  <a class="nav-brand" href="#home">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    Vishwa<span>.</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Impact</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
 
-                    </div>
-                </div>
-            </div>
-        </header>
-        <!-- Header Ends -->
-        <!-- HOME -->
-        <div id=home class="collapse show">
-            <div class="card card-body bg-success text-white py-5">
-                <h2>Welcome to My Portfolio</h2>
-                <p class="align-text-lrft" >Seasoned .NET Angular full-stack developer with over 2.5+ years of experience in designing, developing and 
-                    deploying robust web applications. Adept at leveraging a comprehensive skill set encompassing Angular for front-end development, .Net for back-end architecture and SQL Server for efficient database management.
-                    Proven track record of delivering high-quality software solutions that meet client requirements and exceed expectations.
-            </div>
-            <div class="card card-body skillsets">
-                <h3>Skill Sets</h3>
-                <p>My skills on various technologies are showcased below. </p>
-            
-                <div class="c row">
-                    <div class="card1 column" style="background-color: #c4ffc5;">
-                        <div class="slide slide1">
-                            <div class="content">
-                                <div class="icon">
-                                    <img style="width: 60%; margin-left: 19%;height: 80%;" src="img\ToolsSoftwares\Frontend.png"
-                                        alt="work" class="img-fluid">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="slide slide2">
-                            <div class="content">
-                                <h3 style="font-weight: bold;">
-                                    Frontend
-                                </h3>
-                               <ol class="text-muted" style="padding: 5px !important; text-align: left !important;" type="I" >
-                                <li>HTML & CSS</li>
-                                <li>Bootstrap</li>
-                                <li>Angular</li>
-                                <li>TypeScript</li>
-                                <li>Angular Material</li>
-                                <li>StackBlitz</li>
-                               </ol>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card1 column" style="background-color: #c4ffc5;">
-                        <div class="slide slide1">
-                            <div class="content">
-                                <div class="icon">
-                                    <img style="width: 60%; margin-left: 19%;height: 80%;" src="img\ToolsSoftwares\API.png"
-                                        alt="work" class="img-fluid">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="slide slide2">
-                            <div class="content">
-                                <h3  style="font-weight: bold;">
-                                   Backend
-                                </h3>
-                                <ol class="text-muted" style="padding: 5px !important; text-align: left;" type="I" >
-                                    <li>WebAPI</li>
-                                    <li>MVC</li>
-                                    <li>CQRS</li>
-                                    <li>Mediator </li>
-                                    <li>Postman </li>
-                                    <li>X-Unit Testing </li>
-                                   </ol>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card1 column" style="background-color: #c4ffc5;">
-                        <div class="slide slide1">
-                            <div class="content">
-                                <div class="icon">
-                                    <img style="width: 60%; margin-left: 19%;height: 80%;" src="img\ToolsSoftwares\backend.png"
-                                        alt="work" class="img-fluid">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="slide slide2">
-                            <div class="content">
-                                <h3  style="font-weight: bold;">
-                                   DataBase
-                                </h3>
-                                <ol class="text-muted" style="padding: 5px !important; text-align: left;" type="I" >
-                                    <li>MS SQL</li>  
-                                    <li>Azure Data Studio</li>
-                                    <li>Cloud SQL</li>
-                                    <li>Query</li>
-                                    <li>Stored Procedure</li>
-                                    <li>Functions & Views</li>
-                                    <li>SQL Profiling</li>
-                                  
-                                   </ol>
-                            </div>
-                        </div>
-                    </div>
-                  
-                </div>
-                <!-- <h4>HTML-CSS-bootstrap cdn</h4>
-                <div class="progress my-3">
-                    <div class="progress-bar bg-info " style="width:70%;">
-                    </div>
-                </div>
-                <h4>Angular(Material)</h4>
-                <div class="progress my-3">
-                    <div class="progress-bar bg-info" style="width:80%;">
-                    </div>
-                </div>
-                <h4>Type Script</h4>
-                <div class="progress my-3">
-                    <div class="progress-bar bg-info " style="width:80%;">
-                    </div>
-                </div>
-                <h4>C#</h4>
-                <div class="progress my-3">
-                    <div class="progress-bar bg-info" style="width:80%;">
-                    </div>
-                </div>             
-                <h4>MSSQL</h4>
-                <div class="progress my-3">
-                    <div class="progress-bar bg-info" style="width:75% ;">
-                    </div>
-                </div>
-                <h4>MS Office</h4>
-                <div class="progress my-3">
-                    <div class="progress-bar bg-info"style="width:85%"></div>
-                </div>             
-                <h4>LabVIEW</h4>
-                <div class="progress my-3">
-                    <div class="progress-bar bg-info"style="width:45%"></div>
-                </div> -->
-            </div>
-
-            <!-- Section -->
-            
-           
+<!-- ─── HERO ─────────────────────────────────────────────────── -->
+<section id="home">
+  <div class="hero-blob"></div>
+  <div class="hero-blob2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">Available for opportunities</div>
+        <h1 class="hero-name">Vishwajeeth<br>A R B</h1>
+        <div class="hero-role">
+          <span id="typingRole">Full Stack Developer</span><span class="typing-cursor"></span>
         </div>
-
-        <!-- Resume -->
-        <div id="resume" class="collapse ">
-            <div class="card card-body bg-warning text-white py-5">
-                <h2>My Educational Qualifications and Work Experience</h2>
-                <p>Schools, College and Office are the only places where I have spent 40% of my life till now. Hence if you want to know about my academics, you should have a look at this.</p>
-
-            </div>
-           
-            <div class="card card-body " style="background-color: #523737;
-            text-align: center;
-            color: white;">
-                <h4>Education Qualification</h4>
-            </div>
-            <div class="row" style="height: 335px;">
-                <div class="col-lg-4 col-sm-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="card-title">Mahatma Montessori Higher Secondary School</h4>
-                            <p>The place where my journey towards education begun.</p>                           
-                            <p class="p-2 mb-3 bg-info text-white">SSLC-93%</p>
-                            <p class="p-2 mb-3 bg-dark text-white">Location : Madurai</p>
-
-                            <div class="card-footer">
-                                <h6 class="text--muted">Period : 2003-2015</h6>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                <div class="col-lg-4 col-sm-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="card-title">CEOA Higher Secondary School</h4>
-                            <p>Finished my schoolings with lot of memories left behind</p>
-                            <p class="p-2 mb-3 bg-info text-white">12th-83%</p>
-                            <p class="p-2 mb-3 bg-dark text-white">Location : Madurai.</p>
-                            <div class="card-footer">
-                                <h6 class="text--muted">Period : 2015-2017</h6>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                <div class="col-lg-4 col-sm-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="card-title">PSNA CET           </h4>
-                            <p>Pursued Bachelors Degree in the departmentof Electronics and Communication</p>
-                            <p class="p-2 mb-3 bg-info text-white">CGPA :7.82</p>
-                            <p class="p-2 mb-3 bg-dark text-white">Location : Dindigul</p>
-                            <div class="card-footer">
-                                <h6 class="text--muted">Period : 2017-2021</h6>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-                <div class="card card-body " style="background-color: #523737;
-                text-align: center;
-                color: white;">
-                    <h4>Work Experience</h4>
-                </div>
-                <!-- <div class="row">
-                <div class="col-lg-4 col-sm-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="card-title">Aspire Systems      </h4>
-                            <p>Entered my professional life</p>
-                            <p class="p-2 mb-3 bg-info text-white">Senior Engineer</p>
-                            <p class="p-2 mb-3 bg-dark text-white">Location : Chennai</p>
-                            <div class="card-footer">
-                                <h6 class="text--muted">Period : 2021-Current</h6>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-             
-            </div> -->
-
-            <ul style="background: aquamarine;">
-                <!-- <li style="--accent-color:#41516C">
-                    <div class="date">2002</div>
-                    <div class="title">Title 1</div>
-                    <div class="descr">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quas itaque hic quibusdam fugiat est numquam harum, accusamus suscipit consequatur laboriosam!</div>
-                </li>
-                <li style="--accent-color:#FBCA3E">
-                    <div class="date">2007</div>
-                    <div class="title">Title 2</div>
-                    <div class="descr">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quos adipisci nobis nostrum vero nihil veniam.</div>
-                </li>
-                <li style="--accent-color:#E24A68">
-                    <div class="date">2012</div>
-                    <div class="title">Title 3</div>
-                    <div class="descr">Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga minima consequuntur soluta placeat iure totam commodi repellendus ea delectus, libero fugit quod reprehenderit, sequi quo, et dolorum saepe nulla hic.</div>
-                </li>-->
-                <li style="--accent-color:#C05C5C; text-align: center;">
-                    <div class="date">2024</div>
-                    <div class="title">More yet to come...</div>
-                    <div class="descr"></div>
-                </li> 
-                <li style="--accent-color:#1B5F8C; text-align: center;">
-                    <div class="date">2021</div>
-                    <div class="title">Aspire Systems</div>
-                    <div class="descr">DotNet-Angular Full Stack Developer</div>
-                </li>
-            </ul>
-            
-
+        <p class="hero-desc">
+          Development Engineer 3 at Comcast India, delivering cloud-native enterprise solutions
+          for the Sky CT&amp;I ecosystem. Specialist in .NET Web API, React, Angular, and Azure—
+          with a first-mover track record across teams.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">4.5<span>+</span></span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">2</span>
+            <span class="stat-label">Companies</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">3<span>+</span></span>
+            <span class="stat-label">Cloud Certs</span>
+          </div>
         </div>
-        <!-- Work -->
-        <div id="work" class="collapse">
-            <div class="card card-body work text-white py-5">
-                <h1 class=" mb-3 text-white ">Projects Worked</h1>
-                <ol class="alternating-colors" type="i"> 
-                    <li style="border-bottom: 1px solid #000; margin-bottom: 10px !important;
-                    padding: 25px;">
-                        <h4 class="text-warning"><b>KPMG MSCP-BCO</b></h4>
-                        <p class="text-white">It is my first project as a .Net Angular Full-Stack Developer in Aspire Systems where we developed the
-                            web application from scratch. It is a Singapore based application & it acts as a mediator between Singapore Govt and KPMG Singapore.
-                            Having a small team with large responsibilities gave me a lot of experience throughout the project.
-                            This application is developed using Angular as front-end Technology, ASP .Net WebAPI as backend, SQL Server as Database and
-                            Azure Cloud to host the application.
-                        </p>                       
-                        <p class="text-dark" style="float: left;"> Team Size: <p class="text-white"> 5</p> </p>
-                        <p class="text-dark" style="float: left;"> Designation: <p class="text-white"> Senior Engineer</p> </p>
-                        <p class="text-dark" style="float: left;"> Time Period: <p class="text-white"> 2+ Years</p> </p>
-                        <p class="text-dark" style="float: left;"> Roles & Responsibilities: <p class="text-white"> Front-end, Back-end, Database, Deployment, Azure Cloud Configurations, Leading & Managing the team, Handling client calls</p> </p>
-
-                        </p>
-                    </li>
-                    <li  style="border-bottom: 1px solid #000; margin-bottom: 10px !important;
-                    padding: 25px;">
-                        <h4 class="text-warning">M-Files</h4>
-                        <p class="text-white">It is my first project in Aspire system as a .Net react Developer. It is a File Management application. 
-                            We worked on a POC to create chunks for the builds using Webpack and containerize them using Docker which improved overall loading speed & reliability
-                        of the project. </p>
-                      
-                        <p class="text-dark" style="float: left;"> Team Size:<p class="text-white"> 20+ </p></p>
-                        <p class="text-dark" style="float: left;"> Designation: <p class="text-white"> Engineer</p> </p>
-                        <p class="text-dark" style="float: left;"> Time Period: <p class="text-white"> 7+ Months</p> </p>
-                        <p class="text-dark" style="float: left;"> Roles & Responsibilities: <p class="text-white"> Front-end (React), dockerization</p> </p>
-                    
-                        </p>
-                    </li>
-                    <li style="border-bottom: 1px solid #000; margin-bottom: 10px !important;
-                    padding: 25px;">
-                        <h4 class="text-warning">SENTINEL LASER GUN</h4>
-                        <p class="text-white">This project was built with the help of image processing in Python and Open CV software to
-                            monitor the restricted area without man power. This was my final year college project and it bagged us to Finalist of IoT Challenge 2020 which was to be held at Mumbai.</p>
-                        <p class="text-dark">YouTube link: <a href="https://youtu.be/8xkxXc24Dqo" class="text-danger"><u>Click here -
-                                    Sentinel Laser Gun</u></a></p>
-                        <p class="text-dark" style="float: left;"> Team Size:<p class="text-white"> 3 </p></p>
-                        <p class="text-dark" style="float: left;"> Role:<p class="text-white"> Project Leader</p></p>
-                        <p class="text-dark" style="float: left;"> Time Period: <p class="text-white"> 6 Months</p> </p>
-                        <p class="text-dark" style="float: left;"> Roles & Responsibilities: <p class="text-white"> Hardware Configurations, coding, Leading & Managing the team</p> </p>
-
-                    
-                        </p>
-                    </li>
-                    
-                </ol>
-
-           </div>
-           <div class="card card-body bg-danger text-dark py-5">
-               <h1>Achievements & Awards</h1>
-               <p class="text-white">• CM Audit Manager of MSCP project</p>
-               <p class="text-white">• Team Player for 7+ consecutive months</p>
-                <p class="text-white">• Finalist of IoT Challenge 2020 which was to be held at   
-                    Aakaar IIT Bombay conducted by i3indya Technologies.</p>
-                <p class="text-white">• MCE PROJECT EXPO 2019-1st prize in ECE department conducted by TNSCST & NCSTC.</p>
-                 <p class="text-white">• Participated in 54 hours Techstars Startup Weekend Event in partnership with Google for Startups in Madurai.</p> 
-                <p class="text-white">•	TECHNOCHAMP 2019-1st prize winner conducted by PSNA College of Engineering and Technology.</p>
-                </div>
-                <div class="card card-body bg-muted text-dark py-5">
-                    <h1>Internship & Certifications</h1>
-                    <p>
-                        • AZ-900 (Azure Fundamentals)                       
-                    </p>
-                    <p>
-                        • Google Associate Cloud Engineer                    
-                    </p>
-                    <p>
-                        • Internship at Skill Safari (a holding company of Edukeys Services PVT) in the area of Frontend Development
-                        (18/07/2020 to 30/09/2020).                        
-                    </p>
-                    <p>• Thirty days Internship on Ethical Hacking and penetration testing at Razz Security,Bangalore
-                        (06/01/2021).<p>  
-                    <p>• COURSERA-Python for Everybody Specialization (07/2020).</p>
-                    <p>• TCS ION-Career Edge-Knockdown the Lockdown. (06/2020)</p>
-                     <p>• AICTE-Certification of participation for NEW INDIA LEARNATHON 2020 which includes 14 courses offered by various companies such as CISCO, AWS, Salesforce etc</p>
-                     <p>• Certified by THE HINDU GROUP’s Stepathon with a score of 7.7.Certificate no :SP/20200524190704/15533504.</p>
-                     <p>• Completed IIRS-ISRO's course on "Global Navigation Satellite System" </p>
-                    </div>
-                    <div class="card card-body bg-success">
-                        <h1>Hobbies</h1>
-                        <p> • Exploring Nature on 2 Wheels</p>
-                        <p>• Nature Photography  </p>                
-                        <p>• Flashing the Custom Rom to my
-                            smart phone and tweaking the kernel.
-                            </p>
-                            <p>• Glass Painting</p>
-                            <p> • Bike riding</p>
-                    </div>
-            <div class="card card-body py4 bg-primary">
-                <h4>Gallery of My works & Certificates</h4>
-                <div class="row no-gutters">
-                    <div class="col-md-3">
-                        <a href="img/ToolsSoftwares/AZ-900.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/AZ-900.jpg" alt="work" class="img-fluid">
-                        </a>
-                    </div> 
-                    <div class="col-md-3">
-                        <a href="img/ToolsSoftwares/ACE.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/ACE.jpg" alt="work" class="img-fluid">
-                        </a>
-                    </div>
-                    <div class="col-md-3">
-                        <a href="img/ToolsSoftwares/Front end developer-1.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/Front end developer-1.jpg" alt="work" class="img-fluid">
-                        </a>
-                    </div>
-                    <div class="col-md-3">
-                        <a href="img/ToolsSoftwares/learnathon-1.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/learnathon-1.jpg" alt="work" class="img-fluid">
-                        </a>
-                    </div>
-                    <div class="col-md-3">
-                        <a href="img/ToolsSoftwares/vishwatcsion-1.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/vishwatcsion-1.jpg" alt="work" class="img-fluid">
-                        </a>
-                    </div>
-                    <div class="col-md-3">
-                        <a href="img/ToolsSoftwares/MCE.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/MCE.jpg" alt="work" class="img-fluid">
-                        </a>
-                    </div>
-                    <div class="col-md-4">
-                        <a href="img/ToolsSoftwares/IOT CHALLENGE.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/IOT CHALLENGE.jpg" alt="work" class="img-fluid" style="height: 200px;                            ">
-                        </a>
-                    </div>
-                    
-                    <div class="col-md-3">
-                        <a href="img/ToolsSoftwares/Stepathon-1.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/Stepathon-1.jpg" alt="work" class="img-fluid">
-                        </a>
-                    </div>
-                    <div class="col-md-3">
-                        <a href="img/ToolsSoftwares/AICTE-1.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/AICTE-1.jpg" alt="work" class="img-fluid">
-                        </a>
-                    </div>
-                    
-                    <div class="col-md-3">
-                        <a href="img/ToolsSoftwares/Stepathon-1.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/Stepathon-1.jpg" alt="work" class="img-fluid">
-                        </a>
-                    </div>
-                    <div class="col-md-4">
-                        <a href="img/ToolsSoftwares/Technochamp.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/Technochamp.jpg" alt="work" class="img-fluid" >
-                        </a>
-                    </div>
-                    <div class="col-md-4">
-                        <a href="img/ToolsSoftwares/glasspainting.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/glasspainting.jpg" alt="work" class="img-fluid"  style="height: 380px">
-                        </a>
-                    </div>
-                    
-                    <div class="col-md-3">
-                        <a href="img/ToolsSoftwares/internship-1.jpg" data-toggle="lightbox">
-                            <img src="img/ToolsSoftwares/internship-1.jpg" alt="work" class="img-fluid">
-                        </a>
-                    </div>
-                 
-
-                </div>
-            </div>
+        <div class="hero-actions">
+          <a href="#experience" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            View Experience
+          </a>
+          <a href="#contact" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Get In Touch
+          </a>
         </div>
-<!-- Contact -->
-<div id="contact" class="collapse">
-    <div class="card cardbody bg-danger text-dark py-5">
-    <div class="container">  
-        <h4 class="p-2 mb-3 text-white " style="margin-top: 40px;">Familiar Software and Tools</h4>
-                <p class="p-2 mb-3 text-white"> I have listed out all the tools and software which I have used personally and professionally</p>
-    <div class="row">
-        <div class="col-lg-12">
-           
-            <div class="candidate-list">
-                <!-- VS -->
-                <div class="candidate-list-box card mt-4">
-                    <div class="p-4 card-body">
-                        <div class=" row">
-                            <div class="col-auto">
-                                <div class="candidate-list-images">
-                                    <a href="#"><img src="img\ToolsSoftwares\VS.png" width="100px"  height="100px" class="avatar-md img-thumbnail rounded-circle" /></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-5">
-                                <div class="candidate-list-content mt-3 mt-lg-0">
-                                    <h5 class="fs-19 mb-0">
-                                        <a class="primary-link textAlgn" href="#">Visual Studio</a><span class="badge bg-success ms-1"><i class="mdi mdi-star align-middle"></i>2022</span>
-                                    </h5>
-                                    <p class=" mb-2 " style ="color:  #8c6046 !important;"> Engaged in</p>
-                                    <ol class="list-inline mb-0 text-muted">
-                                        <li > MVC</li>
-                                        <li > API</li>
-                                    </ol>
-                                </div>
-                            </div>
-                            <div class="col-lg-4">
-                                <div class="mt-2 mt-lg-0 d-flex flex-wrap align-items-start gap-1">
-                                    Visual Studio is an integrated development environment (IDE) from Microsoft. It is used to develop computer programs including websites, web apps, web services and mobile apps.                                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                 <!-- VS Code -->
-                 <div class="candidate-list-box card mt-4">
-                    <div class="p-4 card-body">
-                        <div class=" row">
-                            <div class="col-auto">
-                                <div class="candidate-list-images">
-                                    <a href="#"><img src="img\ToolsSoftwares\VSC.png" width="100px"  height="100px" class="avatar-md img-thumbnail rounded-circle" /></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-5">
-                                <div class="candidate-list-content mt-3 mt-lg-0">
-                                    <h5 class="fs-19 mb-0">
-                                        <a class="primary-link textAlgn" href="#">Visual Studio Code</a><span class="badge bg-success ms-1"><i class="mdi mdi-star align-middle"></i>1.84</span>
-                                    </h5>
-                                    <p class="text-muted mb-2 " style ="color:  #8c6046 !important;"> Engaged in</p>
-                                    <ol class="list-inline mb-0 text-muted">
-                                        <li class="list-inline-item"><i class="mdi mdi-map-marker"></i> Angular</li>
-                                        <li class="list-inline-item"><i class="mdi mdi-wallet"></i> UI Development</li>
-                                    </ol>
-                                </div>
-                            </div>
-                            <div class="col-lg-4">
-                                <div class="mt-2 mt-lg-0 d-flex flex-wrap align-items-start gap-1">
-                                    Visual Studio Code features a lightning fast source code editor, perfect for day-to-day use. With support for hundreds of languages, VS Code helps you be instantly productive with syntax highlighting, bracket-matching, auto-indentation, box-selection, snippets, and more.                                            </div>
-                        </div>
-                        
-                    </div>
-                    </div> 
-                 </div>
-
-                 <!-- Postman -->
-                 <div class="candidate-list-box card mt-4">
-                    <div class="p-4 card-body">
-                        <div class=" row">
-                            <div class="col-auto">
-                                <div class="candidate-list-images">
-                                    <a href="#"><img src="img\ToolsSoftwares\Postman.png" width="100px"  height="100px" class="avatar-md img-thumbnail rounded-circle" /></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-5">
-                                <div class="candidate-list-content mt-3 mt-lg-0">
-                                    <h5 class="fs-19 mb-0">
-                                        <a class="primary-link textAlgn" href="#">Postman</a><span class="badge bg-success ms-1"><i class="mdi mdi-star align-middle"></i>2022</span>
-                                    </h5>
-                                    <p class="text-muted mb-2 " style ="color:  #8c6046 !important;"> Engaged in</p>
-                                    <ol class="list-inline mb-0 text-muted">
-                                        <li class="list-inline-item"><i class="mdi mdi-map-marker"></i> Testing APIs</li>
-                                    </ol>
-                                </div>
-                            </div>
-                            <div class="col-lg-4">
-                                <div class="mt-2 mt-lg-0 d-flex flex-wrap align-items-start gap-1">
-                                    Postman is an API platform for building and using APIs. Postman simplifies each step of the API lifecycle and streamlines collaboration so you can create better APIs—faster.                                            </div>
-                        </div>
-                        
-                    </div>
-                    </div> 
-                 </div>
-
-                 <!-- SQL -->
-                 <div class="candidate-list-box card mt-4">
-                    <div class="p-4 card-body">
-                        <div class=" row">
-                            <div class="col-auto">
-                                <div class="candidate-list-images">
-                                    <a href="#"><img src="img\ToolsSoftwares\ssms.png" width="100px"  height="100px" class="avatar-md img-thumbnail rounded-circle" /></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-5">
-                                <div class="candidate-list-content mt-3 mt-lg-0">
-                                    <h5 class="fs-19 mb-0">
-                                        <a class="primary-link textAlgn" href="#">Microsoft SQL Server</a><span class="badge bg-success ms-1"><i class="mdi mdi-star align-middle"></i>2022</span>
-                                    </h5>
-                                    <p class="text-muted mb-2 " style ="color:  #8c6046 !important;"> Engaged in</p>
-                                    <ol class="list-inline mb-0 text-muted">
-                                        <li class="list-inline-item"><i class="mdi mdi-map-marker"></i> Table Creation</li>
-                                        <li class="list-inline-item"><i class="mdi mdi-wallet"></i> Views</li>
-                                        <li class="list-inline-item"><i class="mdi mdi-wallet"></i> Functions</li>
-                                        <li class="list-inline-item"><i class="mdi mdi-wallet"></i> Stored Procedure</li>
-                                        <li class="list-inline-item"><i class="mdi mdi-wallet"></i> Querrying</li>
-                                    </ol>
-                                </div>
-                            </div>
-                            <div class="col-lg-4">
-                                <div class="mt-2 mt-lg-0 d-flex flex-wrap align-items-start gap-1">
-                                    Microsoft SQL Server is a relational database management system (RDBMS) that supports a wide variety of transaction processing, business intelligence and analytics applications in corporate IT environments.                                            </div>
-                        </div>
-                        
-                    </div>
-                     </div> 
-                 </div>
-
-                <!-- ADS -->
-                <div class="candidate-list-box card mt-4">
-                    <div class="p-4 card-body">
-                        <div class=" row">
-                            <div class="col-auto">
-                                <div class="candidate-list-images">
-                                    <a href="#"><img src="img\ToolsSoftwares\ADS.png" width="100px"  height="100px" class="avatar-md img-thumbnail rounded-circle" /></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-5">
-                                <div class="candidate-list-content mt-3 mt-lg-0">
-                                    <h5 class="fs-19 mb-0">
-                                        <a class="primary-link textAlgn" href="#">Azure Data Studio</a><span class="badge bg-success ms-1"><i class="mdi mdi-star align-middle"></i>2022</span>
-                                    </h5>
-                                    <p class="text-muted mb-2 " style ="color:  #8c6046 !important;"> Engaged in</p>
-                                    <ol class="list-inline mb-0 text-muted">
-                                        <li class="list-inline-item"><i class="mdi mdi-map-marker"></i> Cloud SQL</li>
-                                        <li class="list-inline-item"><i class="mdi mdi-wallet"></i> SQL Profiling</li>
-                                    </ol>
-                                </div>
-                            </div>
-                            <div class="col-lg-4">
-                                <div class="mt-2 mt-lg-0 d-flex flex-wrap align-items-start gap-1">
-                                    Azure Data Studio is a lightweight, cross-platform data management and development tool with connectivity to popular cloud and on-premises databases                                            </div>
-                        </div>
-                        
-                    </div>
-                </div> 
-                </div>
-
-               <!-- Azure Devops -->
-               <div class="candidate-list-box card mt-4">
-                <div class="p-4 card-body">
-                    <div class=" row">
-                        <div class="col-auto">
-                            <div class="candidate-list-images">
-                                <a href="#"><img src="img\ToolsSoftwares\Azure_Devops.png" width="100px"  height="100px" class="avatar-md img-thumbnail rounded-circle" /></a>
-                            </div>
-                        </div>
-                        <div class="col-lg-5">
-                            <div class="candidate-list-content mt-3 mt-lg-0">
-                                <h5 class="fs-19 mb-0">
-                                    <a class="primary-link textAlgn" href="#">Azure Devops</a><span class="badge bg-success ms-1"><i class="mdi mdi-star align-middle"></i>2022</span>
-                                </h5>
-                                <p class="text-muted mb-2 " style ="color:  #8c6046 !important;"> Engaged in</p>
-                                <ol class="list-inline mb-0 text-muted">
-                                    <li class="list-inline-item"><i class="mdi mdi-map-marker"></i> App services - Pipelines</li>
-                                    <li class="list-inline-item"><i class="mdi mdi-wallet"></i> Key Vaults</li>
-                                    <li class="list-inline-item"><i class="mdi mdi-wallet"></i> Deployment</li>
-                                </ol>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="mt-2 mt-lg-0 d-flex flex-wrap align-items-start gap-1">
-                                Azure DevOps is an end-to-end software development platform that offers an assortment of capabilities intended to organize and accelerate development efforts across the entire application lifecycle: Requirements management. Project management for both Agile software development and waterfall teams.                                        </div>
-                    </div>
-                    
-                </div>
-                </div> 
-               </div>
-
-             <!--Jira -->
-             <div class="candidate-list-box card mt-4">
-                <div class="p-4 card-body">
-                    <div class=" row">
-                        <div class="col-auto">
-                            <div class="candidate-list-images">
-                                <a href="#"><img src="img\ToolsSoftwares\Jira.png" width="100px"  height="100px" class="avatar-md img-thumbnail rounded-circle" /></a>
-                            </div>
-                        </div>
-                        <div class="col-lg-5">
-                            <div class="candidate-list-content mt-3 mt-lg-0">
-                                <h5 class="fs-19 mb-0">
-                                    <a class="primary-link textAlgn" href="#">Atlassian-Jira</a><span class="badge bg-success ms-1"><i class="mdi mdi-star align-middle"></i>2022</span>
-                                </h5>
-                                <p class="text-muted mb-2 " style ="color:  #8c6046 !important;"> Engaged in</p>
-                                <ol class="list-inline mb-0 text-muted">
-                                    <li class="list-inline-item"><i class="mdi mdi-map-marker"></i> Task Management</li>
-                                    <li class="list-inline-item"><i class="mdi mdi-wallet"></i> Sprint Planning</li>
-                                </ol>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="mt-2 mt-lg-0 d-flex flex-wrap align-items-start gap-1">
-                                Jira helps teams plan, assign, track, report, and manage work. It brings teams together for everything from agile software development, customer support, start-ups, and enterprises.                                        </div>
-                    </div>
-                    
-                </div>
-                </div> 
-             </div>
-
-             <!-- Confluence -->
-             <div class="candidate-list-box card mt-4">
-                <div class="p-4 card-body">
-                    <div class=" row">
-                        <div class="col-auto">
-                            <div class="candidate-list-images">
-                                <a href="#"><img src="img\ToolsSoftwares\confluence.png" width="100px"  height="100px" class="avatar-md img-thumbnail rounded-circle" /></a>
-                            </div>
-                        </div>
-                        <div class="col-lg-5">
-                            <div class="candidate-list-content mt-3 mt-lg-0">
-                                <h5 class="fs-19 mb-0">
-                                    <a class="primary-link textAlgn" href="#">Atlassian-Confluence</a><span class="badge bg-success ms-1"><i class="mdi mdi-star align-middle"></i>2022</span>
-                                </h5>
-                                <p class="text-muted mb-2 " style ="color:  #8c6046 !important;"> Engaged in</p>
-                                <ol class="list-inline mb-0 text-muted">
-                                    <li class="list-inline-item"><i class="mdi mdi-map-marker"></i> Requirement Gathering</li>
-                                    <li class="list-inline-item"><i class="mdi mdi-wallet"></i> Documentation</li>
-                                </ol>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="mt-2 mt-lg-0 d-flex flex-wrap align-items-start gap-1">
-                                Confluence is a team workspace where knowledge and collaboration meet. Dynamic pages give your team a place to create, capture, and collaborate on any project or idea.                                        </div>
-                    </div>
-                    
-                </div>
-                    </div> 
-             </div>
-            </div>
+        <div class="hero-contact-row">
+          <a href="mailto:vishwa20personal@gmail.com" class="contact-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            vishwa20personal@gmail.com
+          </a>
+          <a href="tel:+918668137759" class="contact-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.63 5a2 2 0 0 1 1.95-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 10a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91-8668137759
+          </a>
         </div>
-    </div>  
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/vishwajeeth-a-r-b-7a364517a" target="_blank" class="social-link" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://github.com/Vishwajeeth-ARB" target="_blank" class="social-link" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-avatar-card">
+        <div class="avatar-frame">
+          <div class="avatar-inner">
+            <img src="img/VishwaProfile.png" alt="Vishwajeeth"
+              onerror="this.style.display='none'; this.parentNode.innerHTML='V';" />
+          </div>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="avatar-badge">
+          <strong>DE3 @ Comcast</strong>
+          Chennai, India
+        </div>
+      </div>
     </div>
-</div>
-    <!-- <div class="card cardbody bg-danger text-dark py-5">
-        <h2>Contacts & Personal details</h2>
-        <p class="text-white py-3">AGE & DATE OF BIRTH	         -20 & 06.04.2000</p>
-        <p class="text-white py-3">GENDER                        - Male </p>
-        <p class="text-white py-3">MARITAL STATUS                - Unmarried</p>
-        <p class="text-white py-3">                FATHER’S NAME	                       - Mr BABULAL A R (Teacher)</p>
-        <p class="text-white py-3">MOTHER TONGUE	                       - Sourashtra (BC)</p>
-        <p class="text-white py-3">                ADDRESS                                           - 126/254, 3rd St, Teachers Colony, Anuppanadi,
-            Madurai-625009</p>
-        
-<p class="text-white py-3">RELIGION AND NATIONALITY   - Hindu, Indian</p>
-<p class="text-white py-3">                 LANGUAGES KNOWN:   Read     - Tamil, English and Hindi
-    Write     - Tamil, English, Hindi
-    Speak    - Tamil, English and Sourashtra.
-</p>
-    </div>
-    <div class="card card-body bg-muted pu-5">
-        <h2>Declaration</h2>
-        <p>                                         I, VISHWAJEETH A R B do hereby confirm that the information given above is true to the best of my knowledge and belief.</p>
+  </div>
+</section>
 
+<!-- ─── ABOUT ─────────────────────────────────────────────────── -->
+<section id="about" class="section-wrap alt">
+  <div class="container">
+    <div class="section-label">// who I am</div>
+    <div class="section-title">Crafting <em>enterprise-grade</em><br>software since 2021</div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items:start;" class="about-grid">
+      <div class="reveal">
+        <p style="color: var(--muted); line-height:1.85; margin-bottom:20px;">
+          Full Stack Developer with <strong style="color:var(--text)">4.5+ years</strong> of experience building
+          enterprise-grade applications across media and professional services domains.
+          Currently a <strong style="color:var(--accent)">Development Engineer 3 at Comcast India</strong>,
+          delivering cloud-native solutions for the Snowdon team within the Sky CT&amp;I ecosystem.
+        </p>
+        <p style="color: var(--muted); line-height:1.85;">
+          Expert in <strong style="color:var(--text)">.NET Web API, C#, Angular, and React</strong>, with hands-on
+          Azure AD/OAuth2 security implementation, Couchbase NoSQL integration, CI/CD pipeline engineering,
+          and observability tooling. Proven track record of being <strong style="color:var(--accent2)">first-to-implement</strong> within
+          the team — Hyperion onboarding, Playwright adoption, and CloudGrid-native service setup.
+        </p>
+      </div>
+      <div class="reveal reveal-delay-2" style="display:flex; flex-direction:column; gap:14px;">
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:var(--muted); font-size:0.88rem;">Current Role</span>
+          <span style="color:var(--accent); font-family:var(--font-mono); font-size:0.82rem;">Development Engineer 3</span>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:var(--muted); font-size:0.88rem;">Company</span>
+          <span style="color:var(--text); font-size:0.88rem; font-weight:600;">Comcast Technology India</span>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:var(--muted); font-size:0.88rem;">Location</span>
+          <span style="color:var(--text); font-size:0.88rem;">Chennai, India</span>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:var(--muted); font-size:0.88rem;">Team</span>
+          <span style="color:var(--accent2); font-size:0.82rem; font-family:var(--font-mono);">Snowdon / Sky CT&I</span>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:var(--muted); font-size:0.88rem;">Since</span>
+          <span style="color:var(--text); font-size:0.88rem;">Aug 2024 – Present</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─────────────────────────────────────────────────── -->
+<section id="skills" class="section-wrap">
+  <div class="container">
+    <div class="section-label">// what I use</div>
+    <div class="section-title">Technical <em>Arsenal</em></div>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-card-head">
+          <div class="skill-icon">⚡</div>
+          <span class="skill-card-title">Languages</span>
+        </div>
+        <div class="tag-group">
+          <span class="tag">C#</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-card-head">
+          <div class="skill-icon">🎨</div>
+          <span class="skill-card-title">Frontend</span>
+        </div>
+        <div class="tag-group">
+          <span class="tag">React</span>
+          <span class="tag">Angular</span>
+          <span class="tag">Zustand</span>
+          <span class="tag">Angular Material</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">Bootstrap</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card-head">
+          <div class="skill-icon">🖥️</div>
+          <span class="skill-card-title">.NET Stack</span>
+        </div>
+        <div class="tag-group">
+          <span class="tag">ASP.NET Core Web API</span>
+          <span class="tag">ASP.NET MVC</span>
+          <span class="tag">ADO.NET</span>
+          <span class="tag">Entity Framework</span>
+          <span class="tag">CQRS</span>
+          <span class="tag">Mediator</span>
+          <span class="tag">ActiveMQ</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-head">
+          <div class="skill-icon">☁️</div>
+          <span class="skill-card-title">Cloud & DevOps</span>
+        </div>
+        <div class="tag-group">
+          <span class="tag green">Azure</span>
+          <span class="tag green">Azure AD / OAuth2</span>
+          <span class="tag green">Azure DevOps</span>
+          <span class="tag green">CloudGrid / Concourse</span>
+          <span class="tag green">TeamCity</span>
+          <span class="tag green">Octopus Deploy</span>
+          <span class="tag green">GitHub Actions</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-card-head">
+          <div class="skill-icon">📦</div>
+          <span class="skill-card-title">Containerization</span>
+        </div>
+        <div class="tag-group">
+          <span class="tag green">Docker</span>
+          <span class="tag green">Kubernetes (K8s)</span>
+          <span class="tag green">Azure Container Instance</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card-head">
+          <div class="skill-icon">🗄️</div>
+          <span class="skill-card-title">Databases</span>
+        </div>
+        <div class="tag-group">
+          <span class="tag">MS SQL Server</span>
+          <span class="tag">Couchbase (NoSQL)</span>
+          <span class="tag">Fluent Migrator</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-head">
+          <div class="skill-icon">🔒</div>
+          <span class="skill-card-title">Security & Quality</span>
+        </div>
+        <div class="tag-group">
+          <span class="tag warn">SNYK (SAST/SCA)</span>
+          <span class="tag warn">Heimdall</span>
+          <span class="tag warn">CodeScene</span>
+          <span class="tag warn">HashiCorp Vault</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-card-head">
+          <div class="skill-icon">🧪</div>
+          <span class="skill-card-title">Testing</span>
+        </div>
+        <div class="tag-group">
+          <span class="tag">Playwright (E2E)</span>
+          <span class="tag">Geb + Spock</span>
+          <span class="tag">X-Unit</span>
+          <span class="tag">Postman</span>
+          <span class="tag">Swagger</span>
+          <span class="tag">FT / NFT / ET / IT</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card-head">
+          <div class="skill-icon">📊</div>
+          <span class="skill-card-title">Observability & Tools</span>
+        </div>
+        <div class="tag-group">
+          <span class="tag">Hyperion Dashboard</span>
+          <span class="tag">Grafana</span>
+          <span class="tag">JIRA</span>
+          <span class="tag">Confluence</span>
+          <span class="tag">Git / SVN</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">IntelliJ</span>
+        </div>
+      </div>
 
     </div>
-    <div class="card card-body pu-5">
-        <div class="lead">
-            <p>This part is for left the continuation of Back-end Development</p>
-            <form>
-                <div class="input-group input-group-lg">
-                    <div class="input-group-prepend">
-                        <span class="input-group-text bg-danger text-white">
-                            <i class="fas fa-user"></i>
-                        </span>
-                    </div>
-                    <input type="text" class="form-control bg-dark text-white" placeholder="Username">
-                </div>
-                <div class="input-group input-group-lg">
-                    <div class="input-group-prepend">
-                        <span class="input-group-text bg-danger text-white">
-                            <i class="fas fa-envelope"></i>
-                        </span>
-                    </div>
-                    <input type="email" class="form-control bg-dark text-white" placeholder="E-mail ID">
-                </div>
-                <div class="input-group input-group-lg">
-                    <div class="input-group-prepend">
-                        <span class="input-group-text bg-danger text-white">
-                            <i class="fas fa-pencil-alt"></i>
-                        </span>
-                    </div>
-                    <textarea type="text" class="form-control bg-dark text-white" placeholder="Message"></textarea>
-                </div>
-                <input type="submit" value="submit" class="btn btn-danger btn-block vbtn-lg my-2">
-            </form>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─────────────────────────────────────────────── -->
+<section id="experience" class="section-wrap alt">
+  <div class="container">
+    <div class="section-label">// where I've worked</div>
+    <div class="section-title">Professional <em>Experience</em></div>
+
+    <div class="timeline">
+
+      <!-- COMCAST -->
+      <div class="tl-job reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-title-block">
+            <div class="tl-role">Development Engineer 3</div>
+            <div class="tl-company">Comcast Technology India, Chennai</div>
+          </div>
+          <div class="tl-period current">Aug 2024 – Present</div>
         </div>
-    </div> -->
-</div>
-<!-- FOOTER -->
-<footer class="p-5 bg-dark text-white footer show">
-    <div class="row">
-        <div class="col-md-6">
-            <a href="#" class="btn btn-outline-light">
-                <i class="fas fa-cloud"></i>Download Resume
-            </a>
+
+        <!-- MuVi2 -->
+        <div class="project-card reveal reveal-delay-1">
+          <div class="proj-name">🎬 MuVi2 — Scheduling & Content Management Platform</div>
+          <div class="proj-stack">
+            <span>React</span><span>TypeScript</span><span>Zustand</span>
+            <span>Azure AD SSO</span><span>Couchbase</span><span>Playwright</span>
+            <span>.NET</span><span>CloudGrid</span>
+          </div>
+          <ul class="proj-bullets">
+            <li>Architected the base UI service for MuVi2 using React, TypeScript, and Zustand from scratch — establishing project structure, component patterns, and build tooling as the foundational layer for the team.</li>
+            <li>Implemented Azure AD Single Sign-On authentication for the MuVi2 UI, integrating RBAC-based access control into a complex React + TypeScript front-end — a first-time implementation for the team.</li>
+            <li>Integrated Couchbase NoSQL database within the CNP-API and CNP-Automation services, supporting the One Platform plug-and-play architecture strategy.</li>
+            <li>Adopted and introduced Playwright E2E testing framework to the team, writing the first test suite on this technology within the Snowdon group.</li>
+            <li>Developed a React + Vite POC to replace the legacy VB-script-based Excel solution, demonstrating viability of a modern UI approach to stakeholders.</li>
+          </ul>
         </div>
+
+        <!-- Legacy -->
+        <div class="project-card reveal reveal-delay-2">
+          <div class="proj-name">🔧 ATVOD, IPS Viewer, Schedule Exporter — Legacy Modernization</div>
+          <div class="proj-stack">
+            <span>C#</span><span>Geb + Spock</span><span>Ligershark Web Optimizer</span>
+            <span>TeamCity</span><span>Octopus Deploy</span>
+          </div>
+          <ul class="proj-bullets">
+            <li>Modernized the ATVOD Core legacy UI using Ligershark Web Optimizer and bundling tools, making the application compatible with modern toolchains.</li>
+            <li>Created automated UI test suite using Geb and Spock — previously absent in the legacy codebase.</li>
+            <li>Diagnosed and resolved a production showstopper in Schedule Exporter within <strong style="color:var(--accent2)">1 day</strong> by identifying a connection pool exhaustion issue, restoring availability across OTT and CloudGrid environments.</li>
+          </ul>
+        </div>
+ 
+        <!-- TPVOD -->
+        <div class="project-card reveal reveal-delay-3">
+          <div class="proj-name">🔐 Content Ingestion (TPVOD) — Secure API Platform</div>
+          <div class="proj-stack">
+            <span>C#</span><span>.NET Core Web API</span><span>Azure AD RBAC</span>
+            <span>CloudGrid</span><span>GitHub Actions</span><span>Docker</span>
+          </div>
+          <ul class="proj-bullets">
+            <li>Implemented end-to-end Azure AD RBAC authentication for the TPVOD Content Ingestion service, securing all API endpoints with role-specific access and integrating auth flows into FT, NFT, Extended Test, and IT pipelines.</li>
+            <li>Set up the Extended Test pipeline from scratch in CloudGrid, enabling 4-hour stress testing for the CI service.</li>
+          </ul>
+        </div>
+
+        <!-- Observability -->
+        <div class="project-card reveal reveal-delay-4">
+          <div class="proj-name">📈 Engineering Metrics & Observability — Hyperion, CodeScene, SNYK, Heimdall</div>
+          <div class="proj-stack">
+            <span>Hyperion</span><span>CodeScene</span><span>SNYK</span>
+            <span>Heimdall</span><span>SRE Collaboration</span>
+          </div>
+          <ul class="proj-bullets">
+            <li>Became the <strong style="color:var(--accent2)">first engineer</strong> in the domain to onboard BSS on-premises services (ATVOD, IPS Viewer) to the Hyperion Observability Dashboard, enabling end-to-end log and performance metric monitoring for legacy systems.</li>
+            <li>Integrated CodeScene PR and PM checks across all Snowdon applications, providing automated code health analysis on every pull request.</li>
+            <li>Onboarded SNYK to <strong style="color:var(--accent)">100% coverage</strong> across all services for SAST, SCA, and secret scanning; integrated Heimdall for vulnerability reporting; led team KT sessions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ASPIRE -->
+      <div class="tl-job reveal">
+        <div class="tl-dot" style="background:var(--accent2); box-shadow:0 0 0 3px rgba(0,229,195,0.2);"></div>
+        <div class="tl-header">
+          <div class="tl-title-block">
+            <div class="tl-role">Senior Software Engineer</div>
+            <div class="tl-company" style="color:var(--accent2);">Aspire Systems, Chennai</div>
+          </div>
+          <div class="tl-period">Dec 2021 – Aug 2024</div>
+        </div>
+
+        <div class="project-card reveal reveal-delay-1">
+          <div class="proj-name">🏢 KPMG MSCP — BCO (Business Continuity Operations)</div>
+          <div class="proj-stack">
+            <span>C#</span><span>ASP.NET Core Web API</span><span>Angular</span>
+            <span>MS SQL</span><span>Azure Cloud</span><span>Azure DevOps</span>
+            <span>Fluent Migrator</span><span>X-Unit</span><span>Git / SVN</span>
+          </div>
+          <ul class="proj-bullets">
+            <li>Designed and developed RESTful .NET Web APIs for the KPMG BCO enterprise platform, supporting business continuity workflows for one of the world's largest professional services firms.</li>
+            <li>Served as <strong style="color:var(--accent)">CM Audit Manager</strong> for the BCO module, owning configuration management governance and ensuring auditability and compliance across the full development lifecycle.</li>
+            <li>Built Angular front-end components and integrated with .NET backend APIs, delivering responsive user interfaces consumed by enterprise stakeholders across geographies.</li>
+            <li>Automated database schema migrations using Fluent Migrator, eliminating manual SQL deployment scripts and reducing release-related data errors.</li>
+            <li>Configured Azure DevOps CI/CD pipelines for automated build, test, and deployment cycles; wrote X-Unit test suites to ensure critical business logic coverage.</li>
+          </ul>
+        </div>
+      </div>
+
     </div>
-</footer>
-        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-            integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous">
-        </script>
-        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-            integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
-        </script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
-            integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous">
-        </script>
-        <!-- Lightbox css -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ekko-lightbox/5.3.0/ekko-lightbox.css"
-            integrity="sha512-Velp0ebMKjcd9RiCoaHhLXkR1sFoCCWXNp6w4zj1hfMifYB5441C+sKeBl/T/Ka6NjBiRfBBQRaQq65ekYz3UQ=="
-            crossorigin="anonymous" />
-        <!-- Light box js -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ekko-lightbox/5.3.0/ekko-lightbox.js"
-            integrity="sha512-YibiFIKqwi6sZFfPm5HNHQYemJwFbyyYHjrr3UT+VobMt/YBo1kBxgui5RWc4C3B4RJMYCdCAJkbXHt+irKfSA=="
-            crossorigin="anonymous"></script>
-        <!-- Custom SCRIPT JS  -->
-        <script src="/js/script.js"></script>
-        <script>$(document).on('click', '[data-toggle="lightbox"]', function(event) {
-            event.preventDefault();
-            $(this).ekkoLightbox();
-        });</script>
+  </div>
+</section>
+
+<!-- ─── ACHIEVEMENTS ──────────────────────────────────────────── -->
+<section id="achievements" class="section-wrap">
+  <div class="container">
+    <div class="section-label">// my impact</div>
+    <div class="section-title">Key <em>Accomplishments</em></div>
+    <div class="ach-grid">
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🥇</div>
+        <div>
+          <h4>First in Snowdon Domain</h4>
+          <p>First engineer to onboard BSS on-premises services to the Hyperion Observability Dashboard, enabling log and metrics visibility for legacy systems previously without monitoring.</p>
+        </div>
+      </div>
+
+      <div class="ach-card reveal reveal-delay-1">
+        <div class="ach-icon">🧪</div>
+        <div>
+          <h4>Framework Pioneer</h4>
+          <p>Introduced and adopted the Playwright E2E testing framework as first in the team, establishing the standard modern testing approach for all new UI services in Snowdon.</p>
+        </div>
+      </div>
+
+      <div class="ach-card reveal reveal-delay-2">
+        <div class="ach-icon">🚨</div>
+        <div>
+          <h4>Production Showstopper — 1 Day</h4>
+          <p>Diagnosed and resolved a critical connection pool exhaustion issue in Schedule Exporter within a single day, restoring full availability across OTT and CloudGrid environments.</p>
+        </div>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">☁️</div>
+        <div>
+          <h4>GCP Facilitator — 450+ Students</h4>
+          <p>Facilitated the Google Cloud Facilitator Program for over 450 students, earning an official GCP facilitator credential and strengthening the cloud community.</p>
+        </div>
+      </div>
+
+      <div class="ach-card reveal reveal-delay-1">
+        <div class="ach-icon">🏆</div>
+        <div>
+          <h4>IoT Challenge 2020 Finalist</h4>
+          <p>Finalist at IoT Challenge 2020 at the national collegiate level, demonstrating applied hardware-software integration skills in a competitive engineering environment.</p>
+        </div>
+      </div>
+
+      <div class="ach-card reveal reveal-delay-2">
+        <div class="ach-icon">⭐</div>
+        <div>
+          <h4>Team Player — 7 Consecutive Months</h4>
+          <p>Recognized as Team Player for 7 consecutive months for consistent sprint delivery, cross-team collaboration, and proactive knowledge sharing across engineering groups.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CERTIFICATIONS ──────────────────────────────────────────── -->
+<section class="section-wrap alt">
+  <div class="container">
+    <div class="section-label">// credentials</div>
+    <div class="section-title">Certifications & <em>Learning</em></div>
+    <div class="cert-grid">
+
+      <div class="cert-card reveal">
+        <div class="cert-emoji">🔷</div>
+        <h4>Azure Fundamentals</h4>
+        <p>Microsoft Certified</p>
+        <p style="margin-top:4px; font-family:var(--font-mono); font-size:0.72rem; color:var(--muted);">AZ-900</p>
+        <span class="cert-badge active">I249-0508 ✓</span>
+      </div>
+
+      <div class="cert-card reveal reveal-delay-1">
+        <div class="cert-emoji">🌐</div>
+        <h4>Associate Cloud Engineer</h4>
+        <p>Google Cloud Platform</p>
+        <p style="margin-top:4px; font-family:var(--font-mono); font-size:0.72rem; color:var(--muted);">GCP ACE</p>
+        <span class="cert-badge active">FC4sWZ ✓</span>
+      </div>
+
+      <div class="cert-card in-progress reveal reveal-delay-2">
+        <div class="cert-emoji">🤖</div>
+        <h4>Azure AI Fundamentals</h4>
+        <p>Microsoft Certified</p>
+        <p style="margin-top:4px; font-family:var(--font-mono); font-size:0.72rem; color:var(--muted);">AI-900</p>
+        <span class="cert-badge pending">In Progress →</span>
+      </div>
+
+      <div class="cert-card reveal reveal-delay-3">
+        <div class="cert-emoji">💻</div>
+        <h4>Frontend Development</h4>
+        <p>Skill Safari</p>
+        <p style="margin-top:4px; font-family:var(--font-mono); font-size:0.72rem; color:var(--muted);">Internship Certificate</p>
+        <span class="cert-badge active">Certified ✓</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── EDUCATION ───────────────────────────────────────────────── -->
+<section id="education" class="section-wrap">
+  <div class="container">
+    <div class="section-label">// my roots</div>
+    <div class="section-title">Educational <em>Background</em></div>
+    <div class="edu-grid">
+
+      <div class="edu-card reveal">
+        <div class="edu-year-badge">2017 – 2021</div>
+        <div class="edu-degree">B.E. — Electronics & Communication Engineering</div>
+        <div class="edu-school">PSNA College of Engineering and Technology, Dindigul</div>
+        <div class="edu-score">
+          <span class="score-num">7.82</span>
+          <span class="score-label">/ 10 CGPA</span>
+        </div>
+      </div>
+
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-year-badge">2016 – 2017</div>
+        <div class="edu-degree">Higher Secondary Certificate (Class XII)</div>
+        <div class="edu-school">CEOA Matriculation Higher Secondary School</div>
+        <div class="edu-score">
+          <span class="score-num">89</span>
+          <span class="score-label">% HSC</span>
+        </div>
+      </div>
+
+      <div class="edu-card reveal reveal-delay-2">
+        <div class="edu-year-badge">2014 – 2015</div>
+        <div class="edu-degree">Secondary School Leaving Certificate (Class X)</div>
+        <div class="edu-school">Mahatma Montessori Higher Secondary School</div>
+        <div class="edu-score">
+          <span class="score-num">93</span>
+          <span class="score-label">% SSLC</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─────────────────────────────────────────────────── -->
+<section id="contact" class="section-wrap">
+  <div class="container">
+    <div class="contact-card reveal">
+      <div style="font-size:0.78rem; font-family:var(--font-mono); color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:16px;">// let's connect</div>
+      <h2>Open to New <span style="color:var(--accent)">Opportunities</span></h2>
+      <p>I'm always open to discussing new projects, interesting ideas, or exciting opportunities. Let's build something great together.</p>
+      <div class="contact-buttons">
+        <a href="mailto:vishwa20personal@gmail.com" class="btn-contact btn-email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Send Email
+        </a>
+        <a href="https://www.linkedin.com/in/vishwajeeth-a-r-b-7a364517a" target="_blank" class="btn-contact btn-linkedin">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/Vishwajeeth-ARB" target="_blank" class="btn-contact btn-github">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+        <a href="tel:+918668137759" class="btn-contact btn-phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.63 5a2 2 0 0 1 1.95-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 10a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91-8668137759
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ──────────────────────────────────────────────────── -->
+<footer>
+  <p>© 2025 <span>Vishwajeeth A R B</span> · Full Stack Developer · Chennai, India</p>
+ </footer>
+
+<script>
+  // ─── NAV TOGGLE ─────────────────────────────────────────────
+  const navToggle = document.getElementById('navToggle');
+  const navLinks  = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  // Close on link click
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // ─── SCROLL REVEAL ──────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── NAV ACTIVE HIGHLIGHT ───────────────────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const links    = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+    });
+    links.forEach(l => {
+      l.style.color = l.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
+    });
+  });
+
+  // ─── TYPING ANIMATION ───────────────────────────────────────
+  const roles = ['Full Stack Developer', '.NET Web API Expert', 'React & Angular Dev', 'Cloud Solutions Engineer', 'DevOps Practitioner'];
+  let ri = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typingRole');
+  function type() {
+    const current = roles[ri];
+    if (!deleting) {
+      el.textContent = current.slice(0, ++ci);
+      if (ci === current.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = current.slice(0, --ci);
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+    }
+    setTimeout(type, deleting ? 50 : 90);
+  }
+  setTimeout(type, 1000);
+
+  // ─── ABOUT GRID RESPONSIVE ──────────────────────────────────
+  const aboutGrid = document.querySelector('.about-grid');
+  function checkAbout() {
+    if (window.innerWidth < 768) aboutGrid.style.gridTemplateColumns = '1fr';
+    else aboutGrid.style.gridTemplateColumns = '1fr 1fr';
+  }
+  checkAbout();
+  window.addEventListener('resize', checkAbout);
+</script>
 </body>
-
 </html>
